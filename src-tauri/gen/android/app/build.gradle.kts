@@ -60,8 +60,10 @@ android {
         }
         getByName("release") {
             signingConfigs.findByName("release")?.let { signingConfig = it }
+            // R8 psuł wtyczki korzystające z refleksji (skaner QR: Tauri/Jackson + Google ML Kit
+            // → NullPointerException). Aplikacja jest mała, więc wyłączamy minifikację.
             optimization {
-               enable = true
+               enable = false
             }
             proguardFiles(
                 *fileTree(".") {

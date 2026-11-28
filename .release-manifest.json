@@ -1,12 +1,12 @@
 {
   "target": "brain-companion",
   "repo": "gustawdaniel/brain-companion",
-  "monorepo_sha": "57dfb9696540121845d35bad8042316c3df8efbd",
+  "monorepo_sha": "ac83af3833a32d38d59e38cb6809bb101fcdeabb",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-28T23:18:20.464196+00:00",
+  "timestamp": "2026-11-28T23:58:03.040439+00:00",
   "files_count": 108,
-  "total_size_bytes": 6234869,
+  "total_size_bytes": 6236274,
   "files": [
     {
       "path": ".gitignore",
@@ -60,8 +60,8 @@
     },
     {
       "path": "src/main.ts",
-      "size": 37098,
-      "sha256": "172b18f8a2c1c82b46ee5055c18cbafd8a95d4a080434da29cd05ee21324d278"
+      "size": 37777,
+      "sha256": "007e2fe5aab056bcf1f87cf7ee87082c38fb844015decb43754b077c06f3ea6e"
     },
     {
       "path": "src/offlineQueue.ts",
@@ -195,13 +195,13 @@
     },
     {
       "path": "src-tauri/gen/android/app/build.gradle.kts",
-      "size": 3441,
-      "sha256": "dad7beaf32bb14148b6c2d7d6625e8858ae02fa6a7cadf71e794595ae969da6c"
+      "size": 3638,
+      "sha256": "5068b2edc896cf93457c999ea9f6420164e897ee02b4599064892d2ec31e3c7d"
     },
     {
       "path": "src-tauri/gen/android/app/proguard-rules.pro",
-      "size": 750,
-      "sha256": "56fd960cf225f6ca40f982b13a5dbb0d8bc3dfde13ff76422825c6070d0a1890"
+      "size": 1279,
+      "sha256": "d163ee0c5aa4d680081674cafbac4f8ef8f6279e8c55b75969e6750a3ca1bf69"
     },
     {
       "path": "src-tauri/gen/android/app/src/main/AndroidManifest.xml",

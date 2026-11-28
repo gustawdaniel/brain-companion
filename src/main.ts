@@ -1,7 +1,7 @@
 // Brain Companion — Mobile Client
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { getCurrent as getDeepLinks, onOpenUrl } from "@tauri-apps/plugin-deep-link";
-import { Format, scan } from "@tauri-apps/plugin-barcode-scanner";
+import { Format, checkPermissions, openAppSettings, requestPermissions, scan } from "@tauri-apps/plugin-barcode-scanner";
 import { getVersion } from "@tauri-apps/api/app";
 import { 
   enqueueOfflineTask, 
@@ -220,6 +220,19 @@ if (settingsScanBtn && IS_MOBILE) {
   settingsScanBtn.classList.remove("hidden");
   settingsScanBtn.addEventListener("click", async () => {
     try {
+      // Skaner nie prosi sam o kamerę: bez zgody Android zwraca błąd, a iOS potrafi zawiesić widok.
+      let perm = await checkPermissions();
+      if (perm !== "granted") perm = await requestPermissions();
+      if (perm !== "granted") {
+        if (settingsConnectHint) {
+          settingsConnectHint.textContent =
+            "Brak dostępu do aparatu — włącz go w ustawieniach systemu dla Brain Companion i spróbuj ponownie.";
+        }
+        if (confirm("Brain Companion nie ma dostępu do aparatu. Otworzyć ustawienia aplikacji?")) {
+          await openAppSettings();
+        }
+        return;
+      }
       const result = await scan({ formats: [Format.QRCode], windowed: false });
       const ok = applyConnectCode(result.content);
       if (settingsConnectHint) {
