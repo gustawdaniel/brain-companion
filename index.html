@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c12" />
     <title>Brain Companion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,6 +174,7 @@
           <input id="settings-token" type="password" placeholder="token z /setup — może zostać pusty" autocomplete="off" />
           <label class="settings-label" for="settings-connect">Kod połączenia z <code>/setup</code> (opcjonalnie)</label>
           <input id="settings-connect" type="text" placeholder="brain://connect?server=..." autocomplete="off" />
+          <button id="settings-scan-btn" class="settings-scan hidden" type="button">📷 Skanuj kod QR z /setup</button>
           <p class="settings-hint" id="settings-connect-hint">
             Wklej kod z karty <strong>Brain Companion</strong> w <code>/setup</code> —
             adres, token i nazwa urządzenia wypełnią się same.
@@ -180,6 +182,7 @@
           <div class="settings-actions">
             <button id="settings-save-btn" class="settings-save">Zapisz i połącz</button>
           </div>
+          <p class="settings-version" id="settings-version"></p>
         </div>
       </div>
 

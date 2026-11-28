@@ -1016,3 +1016,17 @@ html, body {
 .settings-save:hover {
   filter: brightness(1.08);
 }
+
+.settings-scan {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 102, 241, 0.6);
+  background: rgba(99, 102, 241, 0.12);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.settings-scan.hidden { display: none; }
+.settings-version { margin-top: 10px; font-size: 12px; opacity: 0.55; text-align: center; }

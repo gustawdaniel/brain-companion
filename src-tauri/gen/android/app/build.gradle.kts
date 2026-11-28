@@ -14,16 +14,36 @@ val tauriProperties = Properties().apply {
     }
 }
 
+// Stały klucz podpisu wydań (CI zapisuje keystore.properties z sekretów repo); bez niego
+// build release jest niepodpisany. Ten sam klucz = aktualizacja bez odinstalowania aplikacji.
+val keystoreProperties = Properties().apply {
+    val propFile = rootProject.file("keystore.properties")
+    if (propFile.exists()) {
+        propFile.inputStream().use { load(it) }
+    }
+}
+
 android {
     compileSdk = 37
     namespace = "com.brain.companion"
     defaultConfig {
-        manifestPlaceholders["usesCleartextTraffic"] = "false"
+        // Aplikacja łączy się też z hostami w tailnecie po http:// (np. serwer odczytu notatek).
+        manifestPlaceholders["usesCleartextTraffic"] = "true"
         applicationId = "com.brain.companion"
         minSdk = 24
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
+    }
+    signingConfigs {
+        if (keystoreProperties.containsKey("storeFile")) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["password"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["password"] as String
+            }
+        }
     }
     buildTypes {
         getByName("debug") {
@@ -39,6 +59,7 @@ android {
             }
         }
         getByName("release") {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             optimization {
                enable = true
             }

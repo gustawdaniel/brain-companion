@@ -1,6 +1,8 @@
 // Brain Companion — Mobile Client
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { getCurrent as getDeepLinks, onOpenUrl } from "@tauri-apps/plugin-deep-link";
+import { Format, scan } from "@tauri-apps/plugin-barcode-scanner";
+import { getVersion } from "@tauri-apps/api/app";
 import { 
   enqueueOfflineTask, 
   getOfflineTasks, 
@@ -210,6 +212,32 @@ getDeepLinks()
   .then(handleDeepLinks)
   .then(() => onOpenUrl(handleDeepLinks))
   .catch((err) => console.error("deep-link: nie udało się podpiąć obsługi brain://", err));
+
+// Skaner QR w aplikacji (tylko telefon): ten sam kod co na karcie Brain Companion w /setup.
+const settingsScanBtn = document.getElementById("settings-scan-btn") as HTMLButtonElement | null;
+const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+if (settingsScanBtn && IS_MOBILE) {
+  settingsScanBtn.classList.remove("hidden");
+  settingsScanBtn.addEventListener("click", async () => {
+    try {
+      const result = await scan({ formats: [Format.QRCode], windowed: false });
+      const ok = applyConnectCode(result.content);
+      if (settingsConnectHint) {
+        settingsConnectHint.textContent = ok
+          ? "✓ Kod z QR wczytany — sprawdź pola i zapisz."
+          : "To nie jest kod połączenia z /setup (brain://connect?…).";
+      }
+    } catch (err: any) {
+      console.error("QR scan failed:", err);
+      if (settingsConnectHint) settingsConnectHint.textContent = `Skanowanie nie powiodło się: ${err?.message ?? err}`;
+    }
+  });
+}
+
+const settingsVersion = document.getElementById("settings-version");
+getVersion()
+  .then((v) => { if (settingsVersion) settingsVersion.textContent = `Brain Companion ${v}`; })
+  .catch((err) => console.error("getVersion failed:", err));
 
 settingsBtn.addEventListener("click", openSettings);
 settingsCloseBtn.addEventListener("click", closeSettings);

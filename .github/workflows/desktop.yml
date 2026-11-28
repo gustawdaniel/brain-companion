@@ -205,6 +205,12 @@ jobs:
       - name: Zależności frontendu
         run: npm ci
 
+      - name: Wersja aplikacji z tagu wydania
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          node -e "const fs=require('fs');const f='src-tauri/tauri.conf.json';const c=JSON.parse(fs.readFileSync(f));c.version=process.env.GITHUB_REF_NAME.replace(/^v/,'');fs.writeFileSync(f,JSON.stringify(c,null,2)+'\n');console.log('version',c.version)"
+
       - name: Projekt Xcode dla iOS (gen/apple)
         run: npx tauri ios init --ci
 
@@ -237,6 +243,113 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: brain-companion-ios
+          path: dist-release/*
+          if-no-files-found: warn
+
+      - name: Dołącz pakiet do wydania
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.upload_to_release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Brain Companion $TAG" --notes "Wydanie Brain Companion $TAG."
+          fi
+          gh release upload "$TAG" dist-release/* --clobber
+
+  # Android: universal APK (arm64 + armv7 — starsze telefony mają 32-bitowy system).
+  # Podpis stałym kluczem z sekretów ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD /
+  # ANDROID_KEY_ALIAS; bez nich budujemy wersję debug (inny podpis co build → aktualizacja
+  # wymaga odinstalowania), żeby było chociaż co testować.
+  android:
+    name: Android (.apk)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v4
+
+      - name: Android NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "ndk;30.0.16248370" >/dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Zależności frontendu
+        run: npm ci
+
+      - name: Wersja aplikacji z tagu wydania
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          node -e "const fs=require('fs');const f='src-tauri/tauri.conf.json';const c=JSON.parse(fs.readFileSync(f));c.version=process.env.GITHUB_REF_NAME.replace(/^v/,'');fs.writeFileSync(f,JSON.stringify(c,null,2)+'\n');console.log('version',c.version)"
+
+      - name: Klucz podpisu
+        id: sign
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_B64}" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            printf 'storeFile=%s\npassword=%s\nkeyAlias=%s\n' "$RUNNER_TEMP/release.jks" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" \
+              > src-tauri/gen/android/keystore.properties
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Brak sekretów ANDROID_KEYSTORE_* — buduję APK debug (aktualizacja będzie wymagała odinstalowania)."
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=""
+          [ "${{ steps.sign.outputs.mode }}" = debug ] && extra="--debug"
+          npx tauri android build --apk --target aarch64 --target armv7 $extra
+
+      - name: Zbierz APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-release
+          apk="$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | grep -v unsigned | head -1)"
+          if [ -z "$apk" ]; then
+            echo "⚠️  Android: brak podpisanego .apk — sprawdź log powyżej." >&2
+            find src-tauri/gen/android/app/build/outputs -name '*.apk' >&2 || true
+            exit 1
+          fi
+          cp "$apk" "dist-release/Brain-Companion-${{ github.ref_name }}.apk"
+          ls -la dist-release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: brain-companion-android
           path: dist-release/*
           if-no-files-found: warn
 

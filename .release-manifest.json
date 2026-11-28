@@ -1,12 +1,12 @@
 {
   "target": "brain-companion",
   "repo": "gustawdaniel/brain-companion",
-  "monorepo_sha": "4a842ee2ad4cd97071af2e2c62e487c0b9e740e3",
+  "monorepo_sha": "57dfb9696540121845d35bad8042316c3df8efbd",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-28T22:46:09.078982+00:00",
-  "files_count": 107,
-  "total_size_bytes": 6225736,
+  "timestamp": "2026-11-28T23:18:20.464196+00:00",
+  "files_count": 108,
+  "total_size_bytes": 6234869,
   "files": [
     {
       "path": ".gitignore",
@@ -35,18 +35,18 @@
     },
     {
       "path": "index.html",
-      "size": 11258,
-      "sha256": "6d3eb769d5a3b20992d1a69f892df963793d7426ef972cdd32aa7df5606e2c0b"
+      "size": 11494,
+      "sha256": "833ff8eeb8a9f5dd30b8c2b2716ed09cce5e0c0e71fa68fe469e0e08af1dc8bc"
     },
     {
       "path": "package-lock.json",
-      "size": 34484,
-      "sha256": "9b36c123f14f82c2963ed9b8a4942928bbd5492f79d5fc112c8c0401e0c016df"
+      "size": 34973,
+      "sha256": "8209922a5ebaadb927fbf529c7891262af48bdac77a37c8324a63311e94349d9"
     },
     {
       "path": "package.json",
-      "size": 643,
-      "sha256": "3945e02819d3a9acbba024110bc88e35c16773691dcfc8f75b62c04558739158"
+      "size": 695,
+      "sha256": "73c1fff144b993118d35f847cb89cd50469c0adc30ec1df7dff26c3e306f4809"
     },
     {
       "path": "tsconfig.json",
@@ -60,8 +60,8 @@
     },
     {
       "path": "src/main.ts",
-      "size": 35764,
-      "sha256": "2b36c46811281f411730315d0f3a60d0a08d06145e8a158bab055e962a464fdb"
+      "size": 37098,
+      "sha256": "172b18f8a2c1c82b46ee5055c18cbafd8a95d4a080434da29cd05ee21324d278"
     },
     {
       "path": "src/offlineQueue.ts",
@@ -70,8 +70,8 @@
     },
     {
       "path": "src/styles.css",
-      "size": 19406,
-      "sha256": "18f1e536a03ce082d86e5faad458ad2352af4b00edf56287048fb0340ceb63c2"
+      "size": 19774,
+      "sha256": "a8541a8663cdf7546628c805152a60746f705881786afc9e64550da3b2564b9e"
     },
     {
       "path": "src/assets/tauri.svg",
@@ -95,13 +95,13 @@
     },
     {
       "path": "src-tauri/Cargo.lock",
-      "size": 120206,
-      "sha256": "142df1ca2511c9bf81f13a986b802110ceef02808706b3bac24a12a0022403b6"
+      "size": 120551,
+      "sha256": "2fba51764720eb24e70e3cb071ee8af27df3a4985bc1e2a4441eb48df1419153"
     },
     {
       "path": "src-tauri/Cargo.toml",
-      "size": 1009,
-      "sha256": "d889801631069b9c8b703e945a66be050ef0ce83c576f924cd8889b51b36a5a7"
+      "size": 1120,
+      "sha256": "95767033cef5fef03cabc0c7be295d905154e876d150eabbfd94cd839cfca1ce"
     },
     {
       "path": "src-tauri/Entitlements.plist",
@@ -110,13 +110,13 @@
     },
     {
       "path": "src-tauri/Info.ios.plist",
-      "size": 644,
-      "sha256": "23c598510fde627aba8b84b7e8291db7b74dc8cfce2bd691d3832bb688fe8259"
+      "size": 795,
+      "sha256": "c7525c5466944b64d87e3668219ef05acfcdc66bd207aebbb9fc62e0a27b750a"
     },
     {
       "path": "src-tauri/Info.plist",
-      "size": 644,
-      "sha256": "23c598510fde627aba8b84b7e8291db7b74dc8cfce2bd691d3832bb688fe8259"
+      "size": 795,
+      "sha256": "c7525c5466944b64d87e3668219ef05acfcdc66bd207aebbb9fc62e0a27b750a"
     },
     {
       "path": "src-tauri/build.rs",
@@ -125,13 +125,13 @@
     },
     {
       "path": "src-tauri/tauri.conf.json",
-      "size": 1137,
-      "sha256": "bac88fe05e743b11ffeea9e4e684ba318138fa7b274c0124540bb61bbff819b0"
+      "size": 1175,
+      "sha256": "90e9466a50e426285898a6af0afcfb26f523480619ff675669b1bf7cb5a1e9dc"
     },
     {
       "path": "src-tauri/src/lib.rs",
-      "size": 538,
-      "sha256": "0709850343f6431ba16c87ac591e14096d172bb05b10471860a33f7addc0a63e"
+      "size": 727,
+      "sha256": "f7ec60d0a12f9b2f36d6cb3bf0048425a41582f7a2f1bf7ce823a9b5257161b1"
     },
     {
       "path": "src-tauri/src/main.rs",
@@ -195,8 +195,8 @@
     },
     {
       "path": "src-tauri/gen/android/app/build.gradle.kts",
-      "size": 2454,
-      "sha256": "7c76046d4522320905b3544f9e85f1d28f76f35174a09019ad38b5b3cb85b48a"
+      "size": 3441,
+      "sha256": "dad7beaf32bb14148b6c2d7d6625e8858ae02fa6a7cadf71e794595ae969da6c"
     },
     {
       "path": "src-tauri/gen/android/app/proguard-rules.pro",
@@ -529,6 +529,11 @@
       "sha256": "acabb2013aee92a112af494e18d0a34eb23adc03fb24c090e03044d43fddac8d"
     },
     {
+      "path": "src-tauri/capabilities/mobile.json",
+      "size": 287,
+      "sha256": "17aeea7c65c2df77b3a810c82f8428c35a455f16bf16dedba1ecb7939a0613c1"
+    },
+    {
       "path": "public/app-icon.png",
       "size": 361083,
       "sha256": "663eb5b74677826705ff4fa1f05642120079239c15cdb8faa339616389b72da0"
@@ -540,8 +545,8 @@
     },
     {
       "path": ".github/workflows/desktop.yml",
-      "size": 9902,
-      "sha256": "3986c60b5f5fcccb7fd50ad32e2131e053b113d2bf738d6eb7aeeea6f19b80e6"
+      "size": 14297,
+      "sha256": "c7c9fa249defc7942664af3a14e830c880f8e4f092b402e6cfe2ec0d8225c2a8"
     }
   ]
 }
