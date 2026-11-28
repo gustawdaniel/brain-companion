@@ -219,6 +219,12 @@ jobs:
           while IFS= read -r app; do
             name="$(basename "$app" | tr ' ' '-')"
             ditto -c -k --sequesterRsrc --keepParent "$app" "dist-release/${name}-ios-unsigned.zip"
+            # .ipa bez podpisu dla SideStore/AltStore: podpisują go własnym (darmowym) Apple ID
+            # użytkownika i same odnawiają podpis co 7 dni.
+            stage="$(mktemp -d)"
+            mkdir -p "$stage/Payload"
+            ditto "$app" "$stage/Payload/$(basename "$app")"
+            (cd "$stage" && zip -qry "$GITHUB_WORKSPACE/dist-release/Brain-Companion-unsigned.ipa" Payload)
           done < <(find src-tauri/gen/apple/build -type d -name '*.app' -maxdepth 6)
           if [ -z "$(ls -A dist-release)" ]; then
             echo "⚠️  iOS: build nie zwrócił pakietu .app — sprawdź log powyżej." >&2

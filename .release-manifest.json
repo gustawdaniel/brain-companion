@@ -1,12 +1,12 @@
 {
   "target": "brain-companion",
   "repo": "gustawdaniel/brain-companion",
-  "monorepo_sha": "4cf043223469cf480fe02486fdfb493148352f5e",
+  "monorepo_sha": "73c3c12bfd8944b230f057978540272a642f8064",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-15T16:53:58.885646+00:00",
+  "timestamp": "2026-11-28T21:18:36.206266+00:00",
   "files_count": 107,
-  "total_size_bytes": 6224453,
+  "total_size_bytes": 6224853,
   "files": [
     {
       "path": ".gitignore",
@@ -540,8 +540,8 @@
     },
     {
       "path": ".github/workflows/desktop.yml",
-      "size": 9502,
-      "sha256": "79b5cbc0756230d0951e2f986a27fc735c96d7f9c5ed66a4c1c4aef1d0f7219f"
+      "size": 9902,
+      "sha256": "3986c60b5f5fcccb7fd50ad32e2131e053b113d2bf738d6eb7aeeea6f19b80e6"
     }
   ]
 }
