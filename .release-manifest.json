@@ -1,12 +1,12 @@
 {
   "target": "brain-companion",
   "repo": "gustawdaniel/brain-companion",
-  "monorepo_sha": "dd88f614cefce9a451ce577723cf6e1e35dde13f",
+  "monorepo_sha": "4a842ee2ad4cd97071af2e2c62e487c0b9e740e3",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-28T22:35:07.463665+00:00",
+  "timestamp": "2026-11-28T22:46:09.078982+00:00",
   "files_count": 107,
-  "total_size_bytes": 6225720,
+  "total_size_bytes": 6225736,
   "files": [
     {
       "path": ".gitignore",
@@ -40,13 +40,13 @@
     },
     {
       "path": "package-lock.json",
-      "size": 34476,
-      "sha256": "d0250b40eb9ba49b3bfbc9dd18cd4732be0640303dca3764fe8f91a809615860"
+      "size": 34484,
+      "sha256": "9b36c123f14f82c2963ed9b8a4942928bbd5492f79d5fc112c8c0401e0c016df"
     },
     {
       "path": "package.json",
-      "size": 635,
-      "sha256": "5873aabefdfe74379a37c57e7d762fd2510be31641ff5f7f6afc31349660ba12"
+      "size": 643,
+      "sha256": "3945e02819d3a9acbba024110bc88e35c16773691dcfc8f75b62c04558739158"
     },
     {
       "path": "tsconfig.json",
