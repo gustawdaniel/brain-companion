@@ -39,5 +39,22 @@
       "infoPlist": "Info.plist",
       "entitlements": "Entitlements.plist"
     }
+  },
+  "plugins": {
+    "deep-link": {
+      "mobile": [
+        {
+          "scheme": [
+            "brain"
+          ],
+          "appLink": false
+        }
+      ],
+      "desktop": {
+        "schemes": [
+          "brain"
+        ]
+      }
+    }
   }
 }

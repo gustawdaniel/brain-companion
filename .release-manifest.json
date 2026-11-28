@@ -1,12 +1,12 @@
 {
   "target": "brain-companion",
   "repo": "gustawdaniel/brain-companion",
-  "monorepo_sha": "73c3c12bfd8944b230f057978540272a642f8064",
+  "monorepo_sha": "dd88f614cefce9a451ce577723cf6e1e35dde13f",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-28T21:18:36.206266+00:00",
+  "timestamp": "2026-11-28T22:35:07.463665+00:00",
   "files_count": 107,
-  "total_size_bytes": 6224853,
+  "total_size_bytes": 6225720,
   "files": [
     {
       "path": ".gitignore",
@@ -40,13 +40,13 @@
     },
     {
       "path": "package-lock.json",
-      "size": 34011,
-      "sha256": "c4ac94228ce27bde5d1a83bf48ac117da216e954533dced63bbacc90137e7e19"
+      "size": 34476,
+      "sha256": "d0250b40eb9ba49b3bfbc9dd18cd4732be0640303dca3764fe8f91a809615860"
     },
     {
       "path": "package.json",
-      "size": 589,
-      "sha256": "5072425ab8258a181819347a205af6923ae34a15bbf900b37bba3dba521b9c33"
+      "size": 635,
+      "sha256": "5873aabefdfe74379a37c57e7d762fd2510be31641ff5f7f6afc31349660ba12"
     },
     {
       "path": "tsconfig.json",
@@ -60,8 +60,8 @@
     },
     {
       "path": "src/main.ts",
-      "size": 35009,
-      "sha256": "c39114ee67f48dbc0a7dec7b398379e8ec665cee817cf4eb4f704271f0569b4f"
+      "size": 35764,
+      "sha256": "2b36c46811281f411730315d0f3a60d0a08d06145e8a158bab055e962a464fdb"
     },
     {
       "path": "src/offlineQueue.ts",
@@ -95,13 +95,13 @@
     },
     {
       "path": "src-tauri/Cargo.lock",
-      "size": 120965,
-      "sha256": "f77c91c19a34e0c003b9f83930b6432b7db2004f52c0687def00dcaa0830f844"
+      "size": 120206,
+      "sha256": "142df1ca2511c9bf81f13a986b802110ceef02808706b3bac24a12a0022403b6"
     },
     {
       "path": "src-tauri/Cargo.toml",
-      "size": 980,
-      "sha256": "2e6e7247c2a8713ea1c809fb66d97bbee09c67b66e537a2645f50d1151601e76"
+      "size": 1009,
+      "sha256": "d889801631069b9c8b703e945a66be050ef0ce83c576f924cd8889b51b36a5a7"
     },
     {
       "path": "src-tauri/Entitlements.plist",
@@ -125,13 +125,13 @@
     },
     {
       "path": "src-tauri/tauri.conf.json",
-      "size": 887,
-      "sha256": "cbbf6551e6bc3bfb8a33c91c549340c520bf2a9581986157a634e84c02ff14ba"
+      "size": 1137,
+      "sha256": "bac88fe05e743b11ffeea9e4e684ba318138fa7b274c0124540bb61bbff819b0"
     },
     {
       "path": "src-tauri/src/lib.rs",
-      "size": 490,
-      "sha256": "7aeca7a49daacfabd88bf754e198cb79dceaed067652c37c3daafbb5a5d0054a"
+      "size": 538,
+      "sha256": "0709850343f6431ba16c87ac591e14096d172bb05b10471860a33f7addc0a63e"
     },
     {
       "path": "src-tauri/src/main.rs",
@@ -525,8 +525,8 @@
     },
     {
       "path": "src-tauri/capabilities/default.json",
-      "size": 220,
-      "sha256": "50e6561a0c5480e8f19379bb0f745c4ac48b8114a7127e614ecec24640cd74c0"
+      "size": 253,
+      "sha256": "acabb2013aee92a112af494e18d0a34eb23adc03fb24c090e03044d43fddac8d"
     },
     {
       "path": "public/app-icon.png",

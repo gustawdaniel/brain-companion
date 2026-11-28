@@ -1,5 +1,6 @@
 // Brain Companion — Mobile Client
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { getCurrent as getDeepLinks, onOpenUrl } from "@tauri-apps/plugin-deep-link";
 import { 
   enqueueOfflineTask, 
   getOfflineTasks, 
@@ -193,6 +194,22 @@ function saveSettings() {
   }
   window.location.reload();
 }
+
+// QR z /setup zeskanowany aparatem telefonu otwiera brain://connect?… w tej aplikacji:
+// wypełniamy ustawienia tak samo jak po wklejeniu kodu, zapis zostaje decyzją użytkownika.
+function handleDeepLinks(urls: string[] | null) {
+  const url = urls?.find((u) => /^brain:\/\/connect/i.test(u));
+  if (!url) return;
+  openSettings();
+  if (applyConnectCode(url) && settingsConnectHint) {
+    settingsConnectHint.textContent = "✓ Kod z QR wczytany — sprawdź pola i zapisz.";
+  }
+}
+
+getDeepLinks()
+  .then(handleDeepLinks)
+  .then(() => onOpenUrl(handleDeepLinks))
+  .catch((err) => console.error("deep-link: nie udało się podpiąć obsługi brain://", err));
 
 settingsBtn.addEventListener("click", openSettings);
 settingsCloseBtn.addEventListener("click", closeSettings);
