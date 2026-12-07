@@ -50,6 +50,12 @@
 
       <!-- Main Action Zone -->
       <section class="record-station">
+        <!-- Tryb: myśl (GTD, kolejka offline) albo polecenie do natychmiastowego wykonania przez agenta -->
+        <div class="mode-switch" role="radiogroup" aria-label="Tryb nagrania">
+          <button id="mode-thought" class="mode-btn active" role="radio" aria-checked="true">💭 Myśl</button>
+          <button id="mode-now" class="mode-btn" role="radio" aria-checked="false">⚡ Teraz</button>
+        </div>
+
         <!-- Live Waveform Canvas -->
         <canvas id="waveform-canvas" class="waveform-canvas" width="300" height="60"></canvas>
 

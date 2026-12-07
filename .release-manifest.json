@@ -1,12 +1,12 @@
 {
   "target": "brain-companion",
   "repo": "gustawdaniel/brain-companion",
-  "monorepo_sha": "ac83af3833a32d38d59e38cb6809bb101fcdeabb",
+  "monorepo_sha": "9149452fc751b250cedd67bfadbd868d6bd0ea4c",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-28T23:58:03.040439+00:00",
-  "files_count": 108,
-  "total_size_bytes": 6236274,
+  "timestamp": "2026-12-07T21:47:54.756701+00:00",
+  "files_count": 109,
+  "total_size_bytes": 6263698,
   "files": [
     {
       "path": ".gitignore",
@@ -35,8 +35,8 @@
     },
     {
       "path": "index.html",
-      "size": 11494,
-      "sha256": "833ff8eeb8a9f5dd30b8c2b2716ed09cce5e0c0e71fa68fe469e0e08af1dc8bc"
+      "size": 11914,
+      "sha256": "a1b9d13bf7393e8145d54c17330382a1c7ca9b57e7e947bce99e5da3ca849480"
     },
     {
       "path": "package-lock.json",
@@ -49,6 +49,11 @@
       "sha256": "73c1fff144b993118d35f847cb89cd50469c0adc30ec1df7dff26c3e306f4809"
     },
     {
+      "path": "pnpm-lock.yaml",
+      "size": 21243,
+      "sha256": "901a04d23c5d70c62afebca2567afb49971f7b761ff57128ca062f4820ecf495"
+    },
+    {
       "path": "tsconfig.json",
       "size": 511,
       "sha256": "96faa2c21c132609a8970b5b98cb941b4c6a31c39ed23c31ddaca9cea1f3d350"
@@ -59,34 +64,19 @@
       "sha256": "b59f3143e1990e05025e73cfd4f5675207f091e5e86cfc7e1883443734193f1a"
     },
     {
-      "path": "src/main.ts",
-      "size": 37777,
-      "sha256": "007e2fe5aab056bcf1f87cf7ee87082c38fb844015decb43754b077c06f3ea6e"
+      "path": "public/app-icon.png",
+      "size": 361083,
+      "sha256": "663eb5b74677826705ff4fa1f05642120079239c15cdb8faa339616389b72da0"
     },
     {
-      "path": "src/offlineQueue.ts",
-      "size": 2814,
-      "sha256": "bb3f4c14bb270c2145accd244917533079b8d559e318da0610d769e216006a81"
+      "path": "public/favicon.svg",
+      "size": 1722,
+      "sha256": "7844c497da4b0ed5595ff2bef784b6fbc74995335f795261a968b60f634255c4"
     },
     {
-      "path": "src/styles.css",
-      "size": 19774,
-      "sha256": "a8541a8663cdf7546628c805152a60746f705881786afc9e64550da3b2564b9e"
-    },
-    {
-      "path": "src/assets/tauri.svg",
-      "size": 2599,
-      "sha256": "e5d2738bbaa5543c4684001a558dc53165da9b636144827b28db1dcfacf81aa8"
-    },
-    {
-      "path": "src/assets/typescript.svg",
-      "size": 1477,
-      "sha256": "54bddd6580001e14dfbe95b7aef664b5ce366743825362aa15bf0c042581c668"
-    },
-    {
-      "path": "src/assets/vite.svg",
-      "size": 1497,
-      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+      "path": ".github/workflows/desktop.yml",
+      "size": 14297,
+      "sha256": "c7c9fa249defc7942664af3a14e830c880f8e4f092b402e6cfe2ec0d8225c2a8"
     },
     {
       "path": "src-tauri/.gitignore",
@@ -129,14 +119,14 @@
       "sha256": "90e9466a50e426285898a6af0afcfb26f523480619ff675669b1bf7cb5a1e9dc"
     },
     {
-      "path": "src-tauri/src/lib.rs",
-      "size": 727,
-      "sha256": "f7ec60d0a12f9b2f36d6cb3bf0048425a41582f7a2f1bf7ce823a9b5257161b1"
+      "path": "src-tauri/capabilities/default.json",
+      "size": 253,
+      "sha256": "acabb2013aee92a112af494e18d0a34eb23adc03fb24c090e03044d43fddac8d"
     },
     {
-      "path": "src-tauri/src/main.rs",
-      "size": 190,
-      "sha256": "596654f3cb6f5d746adeb8f2047c7bda0086639ad65f4b411873b54593bf00fd"
+      "path": "src-tauri/capabilities/mobile.json",
+      "size": 287,
+      "sha256": "17aeea7c65c2df77b3a810c82f8428c35a455f16bf16dedba1ecb7939a0613c1"
     },
     {
       "path": "src-tauri/gen/android/.editorconfig",
@@ -174,21 +164,6 @@
       "sha256": "99856053f245337d20d308dbeaf9cd7250ad0c186ebbb6866ab46a6e7005ee19"
     },
     {
-      "path": "src-tauri/gen/android/buildSrc/build.gradle.kts",
-      "size": 344,
-      "sha256": "9b22e776e4a09b933785f130924d65ae24d80e57ec2da494737fe779761e5aeb"
-    },
-    {
-      "path": "src-tauri/gen/android/buildSrc/src/main/java/com/daniel/braincompanion/kotlin/BuildTask.kt",
-      "size": 2381,
-      "sha256": "a1cf46b967aadf941f6673162743190c411eff0c6aeac7c975f2c46ab0a8686d"
-    },
-    {
-      "path": "src-tauri/gen/android/buildSrc/src/main/java/com/daniel/braincompanion/kotlin/RustPlugin.kt",
-      "size": 3388,
-      "sha256": "ba97577f2cf2b123eddd332662844d2b93a2ee589be65f3843bc7de4ea5b7ba7"
-    },
-    {
       "path": "src-tauri/gen/android/app/.gitignore",
       "size": 143,
       "sha256": "174bfc72691cfd2146e10c4dc930940ae29af4f9c79b7f3f7d1fe87b32689491"
@@ -205,28 +180,8 @@
     },
     {
       "path": "src-tauri/gen/android/app/src/main/AndroidManifest.xml",
-      "size": 2367,
-      "sha256": "27bcc70a6fa78ad102b6b7676b44b4e9f641cfe83fb139eaee356e80d7681ede"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/xml/file_paths.xml",
-      "size": 210,
-      "sha256": "cdb4effab9f579e06f0f49d5fde4b3909fc5f03e978c9ba9ce34cf5b9f4b6902"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "size": 8014,
-      "sha256": "e2cc854cfd1d203e2dd6353959dff0fe0cf693eab0257aa54ad233809825cb2a"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
-      "size": 44625,
-      "sha256": "cde568b98c1137c5ea91141719e2257d11d148a8ee1150dc4599a9725a5b235b"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
-      "size": 8671,
-      "sha256": "fc88b873bba41e2d64dcc3992a3785b6fbc58dc7132959a3917a61fbf0ed19ba"
+      "size": 3078,
+      "sha256": "fcda6cfed5c582f6650217ac42f13a64fcaa1950e9e1bc5ae17262d0877d5e85"
     },
     {
       "path": "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
@@ -244,64 +199,24 @@
       "sha256": "3d09d2823bfd1b6324bc3a49603cf9309e041a0b2ffab1db50b8725644773429"
     },
     {
-      "path": "src-tauri/gen/android/app/src/main/res/values-night/themes.xml",
-      "size": 253,
-      "sha256": "364e24fdb9462985118b99de7eb4323038ba7f60c3df27e718418cca470dc79f"
+      "path": "src-tauri/gen/android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml",
+      "size": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
     },
     {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
-      "size": 27156,
-      "sha256": "638ba03d6a0b1047b85f35cbebff65af01c9a7dfdf94eaa2fa71ea9c3ce3944b"
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "size": 8014,
+      "sha256": "e2cc854cfd1d203e2dd6353959dff0fe0cf693eab0257aa54ad233809825cb2a"
     },
     {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
-      "size": 157013,
-      "sha256": "f5fd8a086c4f56d77f6a877da92b4e50f3785718f4ec341b27a52e762ca1059e"
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "size": 44625,
+      "sha256": "cde568b98c1137c5ea91141719e2257d11d148a8ee1150dc4599a9725a5b235b"
     },
     {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
-      "size": 29284,
-      "sha256": "ea6c59f3a15c13a3b58bc23b77ce7e0800bd6751d4af162c0efcc1e596016ae1"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/layout/activity_main.xml",
-      "size": 780,
-      "sha256": "68466a0a3006f183eb3af4e978d52f50a68087a1aac0880bd16eef3760153bcb"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/values/colors.xml",
-      "size": 378,
-      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/values/ic_launcher_background.xml",
-      "size": 118,
-      "sha256": "b1c42868a1777ed1cf61108b506ffc91d0a826318d8516e36cf8f76fab8c4ced"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/values/strings.xml",
-      "size": 145,
-      "sha256": "ae2846d28c47fe751a6d9b327afcaa564b5ca23ca05560bd2a2c0901763f8de2"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/values/themes.xml",
-      "size": 253,
-      "sha256": "364e24fdb9462985118b99de7eb4323038ba7f60c3df27e718418cca470dc79f"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
-      "size": 13252,
-      "sha256": "9801b1515e8223035ab716ecf77dedd351e8fa928e255dc1be28e57404bb7b03"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
-      "size": 74582,
-      "sha256": "856abc2c7788a22f6c183e24af233bc0f360f12144105b036b070a7088427ea7"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
-      "size": 14350,
-      "sha256": "7496859bf5f85583c55df1d4664e55462be543f41534f4728f74d6d65ea161e9"
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "size": 8671,
+      "sha256": "fc88b873bba41e2d64dcc3992a3785b6fbc58dc7132959a3917a61fbf0ed19ba"
     },
     {
       "path": "src-tauri/gen/android/app/src/main/res/drawable/ic_launcher_background.xml",
@@ -324,14 +239,74 @@
       "sha256": "27835e2234b8ed4f4d9f2311bdc585541fa41db6862cf2dc95f7b68fd24b5f5b"
     },
     {
+      "path": "src-tauri/gen/android/app/src/main/res/layout/activity_main.xml",
+      "size": 780,
+      "sha256": "68466a0a3006f183eb3af4e978d52f50a68087a1aac0880bd16eef3760153bcb"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "size": 27156,
+      "sha256": "638ba03d6a0b1047b85f35cbebff65af01c9a7dfdf94eaa2fa71ea9c3ce3944b"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "size": 157013,
+      "sha256": "f5fd8a086c4f56d77f6a877da92b4e50f3785718f4ec341b27a52e762ca1059e"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "size": 29284,
+      "sha256": "ea6c59f3a15c13a3b58bc23b77ce7e0800bd6751d4af162c0efcc1e596016ae1"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/values-night/themes.xml",
+      "size": 253,
+      "sha256": "364e24fdb9462985118b99de7eb4323038ba7f60c3df27e718418cca470dc79f"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/values/colors.xml",
+      "size": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/values/ic_launcher_background.xml",
+      "size": 118,
+      "sha256": "b1c42868a1777ed1cf61108b506ffc91d0a826318d8516e36cf8f76fab8c4ced"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/values/strings.xml",
+      "size": 145,
+      "sha256": "ae2846d28c47fe751a6d9b327afcaa564b5ca23ca05560bd2a2c0901763f8de2"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/values/themes.xml",
+      "size": 253,
+      "sha256": "364e24fdb9462985118b99de7eb4323038ba7f60c3df27e718418cca470dc79f"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/xml/file_paths.xml",
+      "size": 210,
+      "sha256": "cdb4effab9f579e06f0f49d5fde4b3909fc5f03e978c9ba9ce34cf5b9f4b6902"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "size": 13252,
+      "sha256": "9801b1515e8223035ab716ecf77dedd351e8fa928e255dc1be28e57404bb7b03"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "size": 74582,
+      "sha256": "856abc2c7788a22f6c183e24af233bc0f360f12144105b036b070a7088427ea7"
+    },
+    {
+      "path": "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "size": 14350,
+      "sha256": "7496859bf5f85583c55df1d4664e55462be543f41534f4728f74d6d65ea161e9"
+    },
+    {
       "path": "src-tauri/gen/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
       "size": 261,
       "sha256": "760d4b8a06bf7163dd010c33ad2cac9e4a75fa0177afaba042f83e311eef0c3e"
-    },
-    {
-      "path": "src-tauri/gen/android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml",
-      "size": 1702,
-      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
     },
     {
       "path": "src-tauri/gen/android/app/src/main/java/com/brain/companion/MainActivity.kt",
@@ -347,6 +322,21 @@
       "path": "src-tauri/gen/android/gradle/wrapper/gradle-wrapper.properties",
       "size": 232,
       "sha256": "b347084df5a6747528d85c39c1ec723ac38110c91a4a6a950e4483509f209945"
+    },
+    {
+      "path": "src-tauri/gen/android/buildSrc/build.gradle.kts",
+      "size": 344,
+      "sha256": "9b22e776e4a09b933785f130924d65ae24d80e57ec2da494737fe779761e5aeb"
+    },
+    {
+      "path": "src-tauri/gen/android/buildSrc/src/main/java/com/daniel/braincompanion/kotlin/BuildTask.kt",
+      "size": 2381,
+      "sha256": "a1cf46b967aadf941f6673162743190c411eff0c6aeac7c975f2c46ab0a8686d"
+    },
+    {
+      "path": "src-tauri/gen/android/buildSrc/src/main/java/com/daniel/braincompanion/kotlin/RustPlugin.kt",
+      "size": 3388,
+      "sha256": "ba97577f2cf2b123eddd332662844d2b93a2ee589be65f3843bc7de4ea5b7ba7"
     },
     {
       "path": "src-tauri/icons/128x128.png",
@@ -524,29 +514,44 @@
       "sha256": "99ffedc2142b780fcbe20779dc672adf80ffb05a10da42205b252e85b85b6b1a"
     },
     {
-      "path": "src-tauri/capabilities/default.json",
-      "size": 253,
-      "sha256": "acabb2013aee92a112af494e18d0a34eb23adc03fb24c090e03044d43fddac8d"
+      "path": "src-tauri/src/lib.rs",
+      "size": 727,
+      "sha256": "f7ec60d0a12f9b2f36d6cb3bf0048425a41582f7a2f1bf7ce823a9b5257161b1"
     },
     {
-      "path": "src-tauri/capabilities/mobile.json",
-      "size": 287,
-      "sha256": "17aeea7c65c2df77b3a810c82f8428c35a455f16bf16dedba1ecb7939a0613c1"
+      "path": "src-tauri/src/main.rs",
+      "size": 190,
+      "sha256": "596654f3cb6f5d746adeb8f2047c7bda0086639ad65f4b411873b54593bf00fd"
     },
     {
-      "path": "public/app-icon.png",
-      "size": 361083,
-      "sha256": "663eb5b74677826705ff4fa1f05642120079239c15cdb8faa339616389b72da0"
+      "path": "src/main.ts",
+      "size": 41853,
+      "sha256": "c51e0bd9843c969c87be4087c8c5a74b44a4018c1a63592c7697984f8e66b787"
     },
     {
-      "path": "public/favicon.svg",
-      "size": 1722,
-      "sha256": "7844c497da4b0ed5595ff2bef784b6fbc74995335f795261a968b60f634255c4"
+      "path": "src/offlineQueue.ts",
+      "size": 2814,
+      "sha256": "bb3f4c14bb270c2145accd244917533079b8d559e318da0610d769e216006a81"
     },
     {
-      "path": ".github/workflows/desktop.yml",
-      "size": 14297,
-      "sha256": "c7c9fa249defc7942664af3a14e830c880f8e4f092b402e6cfe2ec0d8225c2a8"
+      "path": "src/styles.css",
+      "size": 20748,
+      "sha256": "809bcb01c585cee2c8e6662fa4e81ab03c608017a0dae1f38f061e007a6c4453"
+    },
+    {
+      "path": "src/assets/tauri.svg",
+      "size": 2599,
+      "sha256": "e5d2738bbaa5543c4684001a558dc53165da9b636144827b28db1dcfacf81aa8"
+    },
+    {
+      "path": "src/assets/typescript.svg",
+      "size": 1477,
+      "sha256": "54bddd6580001e14dfbe95b7aef664b5ce366743825362aa15bf0c042581c668"
+    },
+    {
+      "path": "src/assets/vite.svg",
+      "size": 1497,
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
     }
   ]
 }

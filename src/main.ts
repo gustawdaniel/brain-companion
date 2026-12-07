@@ -76,6 +76,58 @@ function readServerUrl(): string {
   return isPrivateReadBase(stored) ? stored : "";
 }
 
+// Tryb „Teraz”: nagranie/tekst to polecenie dla agenta (hub na z420), wykonywane od razu. Bez kolejki
+// offline (polecenie wykonane godzinę później to błąd) i tylko w tailnecie (publiczna brama go nie przepuszcza).
+// Po każdym poleceniu aplikacja wraca do „Myśl”, żeby zwykła notatka nie poszła przypadkiem jako polecenie.
+let nowMode = false;
+const NOW_DEFAULT_STATUS = "⚡ Nagraj polecenie — agent wykona je od razu";
+function setMode(now: boolean) {
+  nowMode = now;
+  const t = document.getElementById("mode-thought"), n = document.getElementById("mode-now");
+  t?.classList.toggle("active", !now); t?.setAttribute("aria-checked", String(!now));
+  n?.classList.toggle("active", now); n?.setAttribute("aria-checked", String(now));
+  document.body.classList.toggle("now-mode", now);
+  if (!isRecording) recordStatus.textContent = now ? NOW_DEFAULT_STATUS : "Dotknij, aby nagrać myśl";
+}
+
+async function sendCommand(payload: { blob?: Blob; text?: string }) {
+  const base = readServerUrl();
+  processingBanner.classList.remove("hidden");
+  bannerStage.textContent = "⚡ Polecenie dla agenta...";
+  if (bannerDetail) bannerDetail.textContent = payload.blob ? "Transkrypcja i przekazanie do hubu" : "Przekazanie do hubu";
+  try {
+    if (!base) throw new Error("polecenia działają tylko w tailnecie — włącz Tailscale");
+    const form = new FormData();
+    if (payload.blob) {
+      const ext = (payload.blob.type || "").includes("mp4") ? "mp4" : "webm";
+      form.append("file", payload.blob, `command.${ext}`);
+    } else {
+      form.append("text", payload.text || "");
+    }
+    form.append("source", `brain-companion (${DEVICE_LABEL})`);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 45000);
+    const res = await fetch(`${base}/api/v1/commands`, {
+      method: "POST", headers: { "X-Brain-Token": BRAIN_API_TOKEN }, body: form, signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `serwer zwrócił ${res.status}`);
+    if ("vibrate" in navigator) navigator.vibrate([60, 40, 60, 40, 120]);
+    recordStatus.textContent = `⚡ Przyjęte: „${String(data.text || "").slice(0, 80)}” — agent pracuje (${data.session || "?"})`;
+  } catch (err: any) {
+    // nie trafia do kolejki offline — polecenie albo teraz, albo wcale
+    if ("vibrate" in navigator) navigator.vibrate([300, 100, 300]);
+    recordStatus.textContent = `⚠️ Polecenie NIE zostało wysłane: ${err?.message || err}`;
+  } finally {
+    processingBanner.classList.add("hidden");
+    setMode(false);
+    if (!recordStatus.textContent?.startsWith("⚠️")) {
+      setTimeout(() => { if (!isRecording && !nowMode) recordStatus.textContent = "Dotknij, aby nagrać myśl"; }, 8000);
+    }
+  }
+}
+
 const TAILNET_ONLY_MSG = "Notatki i historia są dostępne tylko w tailnecie. Włącz Tailscale albo wklej ponownie kod połączenia z /setup.";
 const PUBLIC_READ_MSG = "Kod połączenia podał publiczną bramę (https://…) jako adres odczytu. Notatki czyta się w tailnecie — wklej kod z /setup jeszcze raz (niesie read=http://<host>).";
 let isFlushingQueue = false;
@@ -568,6 +620,7 @@ function cancelRecording() {
 
 // Upload Audio (Try sending, buffer offline on failure)
 async function uploadAudioThought(blob: Blob) {
+  if (nowMode) return sendCommand({ blob });
   processingBanner.classList.remove("hidden");
   bannerStage.textContent = "Groq Whisper STT...";
   if (bannerDetail) bannerDetail.textContent = "Wysyłanie do silnika GTD...";
@@ -620,6 +673,10 @@ async function uploadAudioThought(blob: Blob) {
 // Upload Text Thought (Try sending, buffer offline on failure)
 async function sendTextThought(text: string) {
   if (!text.trim()) return;
+  if (nowMode) {
+    quickTextInput.value = "";
+    return sendCommand({ text: text.trim() });
+  }
   const rawText = text.trim();
   quickTextInput.value = "";
 
@@ -677,22 +734,32 @@ function handleSuccessResult(data: any) {
 
   const decision = data.decision || {};
   const clickup = data.clickup || {};
+  const calendar = data.calendar || {};
+  const gcalUrl = calendar.html_link || calendar.link;
 
   resultCard.classList.remove("hidden");
   cardTypeBadge.textContent = (decision.type || "NOTE").toUpperCase();
   
   const target = decision.target || "human";
-  cardTargetBadge.textContent = target === "ai_agent" ? "AGENT AI" : "DANIEL";
-  cardTargetBadge.className = `badge target-badge ${target === "ai_agent" ? "ai" : ""}`;
+  cardTargetBadge.textContent = decision.type === "calendar" ? "KALENDARZ" : (target === "ai_agent" ? "AGENT AI" : "DANIEL");
+  cardTargetBadge.className = `badge target-badge ${decision.type === "calendar" ? "calendar" : (target === "ai_agent" ? "ai" : "")}`;
 
   cardTitle.textContent = decision.title || "Notatka";
   cardSummary.textContent = data.notification || decision.markdown_content || "";
 
   cardActions.innerHTML = "";
+  if (gcalUrl) {
+    const calBtn = document.createElement("button");
+    calBtn.type = "button";
+    calBtn.className = "action-link-btn primary";
+    calBtn.innerHTML = `<span>📅 Otwórz Kalendarz</span>`;
+    calBtn.addEventListener("click", () => openExternalLink(gcalUrl));
+    cardActions.appendChild(calBtn);
+  }
   if (clickup.task_url) {
     const cuBtn = document.createElement("button");
     cuBtn.type = "button";
-    cuBtn.className = "action-link-btn primary";
+    cuBtn.className = `action-link-btn ${gcalUrl ? "" : "primary"}`;
     cuBtn.innerHTML = `<span>🎯 Otwórz w ClickUp</span>`;
     cuBtn.addEventListener("click", () => openExternalLink(clickup.task_url));
     cardActions.appendChild(cuBtn);
@@ -886,14 +953,18 @@ function renderFeedItems() {
     const timeStr = new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const isAi = item.target === 'ai_agent';
     const isNote = item.item_type === 'note';
+    const isCalendar = item.item_type === 'calendar';
     
-    const targetClass = isAi ? "target-ai" : (isNote ? "target-note" : "target-human");
-    const badgeText = isAi ? "🤖 AGENT AI" : (isNote ? "📄 NOTATKA" : "👤 DANIEL");
-    const badgeClass = isAi ? "badge target-badge ai" : "badge target-badge";
+    const targetClass = isCalendar ? "target-calendar" : (isAi ? "target-ai" : (isNote ? "target-note" : "target-human"));
+    const badgeText = isCalendar ? "📅 KALENDARZ" : (isAi ? "🤖 AGENT AI" : (isNote ? "📄 NOTATKA" : "👤 DANIEL"));
+    const badgeClass = isCalendar ? "badge target-badge calendar" : (isAi ? "badge target-badge ai" : "badge target-badge");
 
     let actionsHtml = "";
+    if (item.gcal_link) {
+      actionsHtml += `<button type="button" data-url="${escapeHtml(item.gcal_link)}" class="feed-btn gcal action-url-btn">📅 Kalendarz</button>`;
+    }
     if (item.clickup_url) {
-      actionsHtml += `<button type="button" data-url="${escapeHtml(item.clickup_url)}" class="feed-btn clickup action-clickup-btn">🎯 ClickUp</button>`;
+      actionsHtml += `<button type="button" data-url="${escapeHtml(item.clickup_url)}" class="feed-btn clickup action-url-btn">🎯 ClickUp</button>`;
     }
     if (item.doc_url || item.project_slug) {
       const slugVal = (item.project_slug || "general").replace(/^#/, "").trim().toLowerCase();
@@ -921,6 +992,9 @@ function escapeHtml(str: string): string {
 }
 
 // Event Listeners
+document.getElementById("mode-thought")?.addEventListener("click", () => setMode(false));
+document.getElementById("mode-now")?.addEventListener("click", () => setMode(true));
+
 recordBtn.addEventListener("click", () => {
   if (isRecording) {
     stopRecording();
@@ -980,9 +1054,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (feedList) {
     feedList.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
-      const clickupBtn = target.closest(".action-clickup-btn") as HTMLElement;
-      if (clickupBtn) {
-        const url = clickupBtn.getAttribute("data-url");
+      const urlBtn = target.closest(".action-url-btn, .action-clickup-btn") as HTMLElement;
+      if (urlBtn) {
+        const url = urlBtn.getAttribute("data-url");
         if (url) openExternalLink(url);
         return;
       }
